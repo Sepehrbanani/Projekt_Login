@@ -1,0 +1,17 @@
+@page
+@model AvatarPageModel
+
+<h1>Danke für den Avatar-Upload!</h1>
+
+@if (!string.IsNullOrEmpty(Model.AvatarPfad))
+{
+    <h3>Dein hochgeladenes Bild:</h3>
+
+    <img src="@Model.AvatarPfad"
+         alt="Hochgeladenes Avatar"
+         width="200" />
+}
+else
+{
+    <p>Kein Avatar vorhanden.</p>
+}

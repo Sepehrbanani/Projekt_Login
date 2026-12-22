@@ -1,0 +1,9 @@
+@page
+@model UploadAvatarModel
+<h3>Avatar Upload</h3>
+<span asp-validation-for="AvatarFile"
+      class="text-danger"></span>
+<form method="post" action="" enctype="multipart/form-data">
+<input type="file" name="AvatarFile" >
+<button type="submit">Absenden</button>
+</form>

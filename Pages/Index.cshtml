@@ -1,0 +1,28 @@
+﻿@page
+@model IndexModel
+
+@{
+    ViewData[index:"Title"]="Home Page";
+}
+@{
+ String name="bert";  
+}
+<h1>Willkommen auf meiner ersten Webseite @name !</h1>
+
+<p>Diese Webseite wurde mit ASP.NET Core erstellt.</p>
+
+<p>Heute ist @DateTime.Now.ToShortDateString()</p>
+<p>@Model.Nachricht</p>
+@if (name == "bert")
+{
+    <h2>Name ist Bert</h2>
+}
+else
+{
+        <h2>Name ist Paul</h2>
+
+}
+@for (int i=0;i<=5;i++)
+{
+  <li>Punkt Nummer @i</li>  
+}

@@ -1,0 +1,27 @@
+﻿@page
+@model FeedbackModel
+
+<h2>Feedback</h2>
+
+<form method="post">
+
+    <div asp-validation-summary="ModelOnly"
+         class="text-danger"></div>
+
+    <div>
+        <label asp-for="Name"></label>
+        <input asp-for="Name" />
+        <span asp-validation-for="Name"
+              class="text-danger"></span>
+    </div>
+
+    <div>
+        <label asp-for="Nachricht"></label>
+        <input asp-for="Nachricht" />
+        <span asp-validation-for="Nachricht"
+              class="text-danger"></span>
+    </div>
+
+    <button type="submit">Absenden</button>
+
+</form>

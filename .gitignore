@@ -1,0 +1,8 @@
+﻿bin/
+obj/
+.vs/
+.vscode/
+feedback.txt
+AvatarTest.txt
+wwwroot/upload/avatars/
+appsettings.Development.json
