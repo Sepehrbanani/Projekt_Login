@@ -1,36 +1,78 @@
-﻿@page
+﻿
+@page
 @model IndexModel
 
 @{
-    ViewData[index:"Title"]="Home Page";
+    ViewData["Title"] = "Home Page";
+    string name = "bert";
 }
-@{
- String name="bert";  
-}
-<h1>Willkommen auf meiner ersten Webseite @name !</h1>
 
-<p>Diese Webseite wurde mit ASP.NET Core erstellt.</p>
+<div class="container mt-4">
 
-<p>Heute ist @DateTime.Now.ToShortDateString()</p>
-<p>@Model.Nachricht</p>
-@if (name == "bert")
-{
-    <h2>Name ist Bert</h2>
-}
-else
-{
-        <h2>Name ist Paul</h2>
+    <!-- Begrüßung -->
+    <section class="mb-5">
+        <h1>Willkommen auf meiner ersten Webseite @name!</h1>
 
-}
-@for (int i=0;i<=5;i++)
-{
-  <li>Punkt Nummer @i</li>  
-}
-<button type="button" class="btn btn-primary" onclick="begruessung()">
-    Begrüßung anzeigen
-</button>
-<h3>Mein Bild</h3>
+        <p>Diese Webseite wurde mit ASP.NET Core erstellt.</p>
 
-<img src="~/img/logo.jpg"
-     alt="Mein Logo"
-     width="250" />
+        <p>Heute ist @DateTime.Now.ToShortDateString()</p>
+
+        <p>@Model.Nachricht</p>
+    </section>
+
+    <!-- Bedingungen und Schleifen -->
+    <section class="mb-5">
+        <h2>Bedingungen und Schleifen</h2>
+
+        @if (name == "bert")
+        {
+            <p>Name ist Bert</p>
+        }
+        else
+        {
+            <p>Name ist Paul</p>
+        }
+
+        <ul class="list-group">
+            @for (int i = 0; i <= 5; i++)
+            {
+                <li class="list-group-item">Punkt Nummer @i</li>
+            }
+        </ul>
+    </section>
+
+    <!-- JavaScript -->
+    <section class="mb-5">
+        <h2>JavaScript Test</h2>
+
+        <button type="button"
+                class="btn btn-primary"
+                onclick="begruessung()">
+            Begrüßung anzeigen
+        </button>
+    </section>
+
+    <!-- Bild -->
+    <section class="mb-5">
+        <h2>Mein Bild</h2>
+
+        <img src="~/img/logo.jpg"
+             alt="Mein Logo"
+             class="img-fluid rounded"
+             style="max-width: 250px;" />
+    </section>
+
+    <!-- Bootstrap -->
+    <section class="mb-5">
+        <h2 class="text-primary">Bootstrap Test</h2>
+
+        <p class="lead">
+            Bootstrap funktioniert in meiner Razor-App!
+        </p>
+
+        <button type="button" class="btn btn-success">
+            Erfolg!
+        </button>
+    </section>
+
+</div>
