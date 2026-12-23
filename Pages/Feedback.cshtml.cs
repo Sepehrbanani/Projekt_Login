@@ -14,7 +14,14 @@ namespace Projekt_Login.Pages
         {
             _configuration = configuration;
         }
-
+        public int intCount { get; private set; }
+        public void OnGet()
+        {
+            intCount = HttpContext.Session.GetInt32("visitCount") ?? 0;
+            intCount++;
+            HttpContext.Session.SetInt32("visitCount", intCount);
+            HttpContext.Session.GetInt32("visitCount");
+        }
         public bool Gesendet { get; set; }
         [BindProperty]
         [Required(ErrorMessage = "Bitte gib deinen Namen ein.")]
@@ -39,6 +46,7 @@ namespace Projekt_Login.Pages
             var port = _configuration.GetValue<int?>("Mailpit:Port") ?? 1025;
             var absender = _configuration["Mailpit:From"] ?? "noreply@projekt-login.local";
             var empfaenger = _configuration["Mailpit:To"] ?? "feedback@projekt-login.local";
+
             using var mail = new MailMessage(absender, empfaenger)
             {
                 Subject = $"Neues Feedback von {Name}",

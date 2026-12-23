@@ -1,0 +1,13 @@
+@page
+@model Projekt_Login.Pages.CookieLesenModel
+
+<h2>Cookie lesen</h2>
+
+@if (Model.BenutzerName != null)
+{
+    <p>Willkommen, @Model.BenutzerName!</p>
+}
+else
+{
+    <p>Kein Cookie gefunden!</p>
+}

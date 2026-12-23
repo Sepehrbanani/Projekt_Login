@@ -2,6 +2,13 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
+builder.Services.AddDistributedMemoryCache();
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromMinutes(20);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+});
 
 var app = builder.Build();
 
@@ -18,8 +25,15 @@ app.UseHttpsRedirection();
 app.UseRouting();
 
 app.UseAuthorization();
-
+app.UseSession();
 app.MapStaticAssets();
+app.MapGet("/sessionTest", (HttpContext context) =>
+{
+    context.Session.SetString("test1234", "222");
+    int intCount = context.Session.GetInt32("visitCount") ?? 0;
+    context.Session.SetInt32("visitCount", intCount + 1);
+    return context.Session.GetInt32("visitCount");
+});
 app.MapRazorPages()
    .WithStaticAssets();
 
