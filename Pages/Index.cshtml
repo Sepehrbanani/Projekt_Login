@@ -1,5 +1,4 @@
-﻿
-@page
+﻿@page
 @model IndexModel
 
 @{
@@ -7,13 +6,13 @@
     string name = "bert";
 }
 
-       <div class="container mt-4">
-         @if (TempData["Meldung"] is string meldung)
-        {
-           <div class="alert alert-success" role="alert">
-              @meldung
-          </div>
-        }
+<div class="container mt-4">
+    @if (TempData["Meldung"] is string meldung)
+    {
+        <div class="alert alert-success" role="alert">
+            @meldung
+        </div>
+    }
     <!-- Begrüßung -->
     <section class="mb-5">
         <h1>Willkommen auf meiner ersten Webseite @name!</h1>
@@ -50,9 +49,7 @@
     <section class="mb-5">
         <h2>JavaScript Test</h2>
 
-        <button type="button"
-                class="btn btn-primary"
-                onclick="begruessung()">
+        <button type="button" class="btn btn-primary" onclick="begruessung()">
             Begrüßung anzeigen
         </button>
     </section>
@@ -61,10 +58,7 @@
     <section class="mb-5">
         <h2>Mein Bild</h2>
 
-        <img src="~/img/logo.jpg"
-             alt="Mein Logo"
-             class="img-fluid rounded"
-             style="max-width: 250px;" />
+        <img src="~/img/logo.jpg" alt="Mein Logo" class="img-fluid rounded" style="max-width: 250px;" />
     </section>
 
     <!-- Bootstrap -->
@@ -79,5 +73,18 @@
             Erfolg!
         </button>
     </section>
+    <section class="mb-5">
+        <h2>Partial View Test</h2>
 
+        <partial name="_BuyButton" />
+    </section>
+    <section class="mb-5">
+        <h2>Partial View mit Parameter</h2>
+
+        <partial name="_Button" model='"Jetzt kaufen"' />
+
+        <partial name="_Button" model='"In den Warenkorb"' />
+
+        <partial name="_Button" model='"Anmelden"' />
+    </section>
 </div>
