@@ -7,6 +7,7 @@
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Projekt_Login.styles.css" asp-append-version="true" />
 </head>
 <body>
@@ -41,9 +42,9 @@
         <div class="container">
             &copy; 2026 - Projekt_Login - <a asp-area="" asp-page="/Privacy">Privacy</a>
             <ul>
-    <li><a asp-page="/Impressum">Impressum</a></li>
-    <li><a asp-page="/Datenschutz">Datenschutz</a></li>
-</ul>
+                 <li><a asp-page="/Impressum">Impressum</a></li>
+                 <li><a asp-page="/Datenschutz">Datenschutz</a></li>
+            </ul>
         </div>
 
     </footer>
@@ -51,7 +52,7 @@
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
-
+    <script src="~/js/app.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
